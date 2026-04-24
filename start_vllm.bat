@@ -28,14 +28,18 @@ if "%MODELS_DIR%"=="" (
     set "MODELS_DIR=%USERPROFILE%\.cache\huggingface"
 )
 
+if "%MAX_MODEL_LEN%"=="" (
+    set "MAX_MODEL_LEN=32768"
+)
+
 docker run --gpus all ^
   -v "%MODELS_DIR%:/root/.cache/huggingface" ^
   -e "HF_TOKEN=%HF_TOKEN%" ^
   -p 8000:8000 ^
   --ipc=host ^
   vllm/vllm-openai:latest ^
-  --model %MODEL_ID% ^
-  --max-model-len 65536 ^
+  %MODEL_ID% ^
+  --max-model-len %MAX_MODEL_LEN% ^
   --dtype auto
 
 pause

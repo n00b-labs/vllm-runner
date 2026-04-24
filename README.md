@@ -29,7 +29,7 @@ MODELS_DIR=C:\Users\<username>\.cache\huggingface
 ## Run
 
 ```bat
-run_vllm.bat
+start_vllm.bat
 ```
 
 The server starts at `http://localhost:8000` with an OpenAI-compatible API.
